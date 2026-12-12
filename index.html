@@ -144,6 +144,11 @@
   .btn--ghost{border-color:var(--line-strong);color:var(--ink)}
   .btn--ghost:hover{border-color:rgba(240,234,226,.34);background:rgba(255,255,255,.03)}
   .btn svg{width:14px;height:14px;flex:none}
+  /* StickLab section: round social buttons + one rounded-rectangle order button */
+  .art-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:clamp(16px,3.6vw,24px)}
+  .art-actions .icon-btn{width:46px;height:46px}
+  .art-actions .icon-btn svg{width:19px;height:19px}
+  .art-actions .art-order{border-radius:12px;padding:15px 26px;margin-inline-start:4px}
 
   /* portrait placeholder */
   .portrait{margin:0;max-width:340px;width:100%;justify-self:start}
@@ -717,6 +722,20 @@
     <div class="wrap">
       <p class="label reveal">My art work</p>
       <h2 class="reveal"><span class="mline">Made under <em>StickLab</em>.</span></h2>
+
+      <div class="art-actions reveal">
+        <a class="icon-btn" href="https://wa.me/201125874109" target="_blank" rel="noopener" aria-label="Message StickLab on WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7c0 4.7-3.8 8.4-8.5 8.4-1.4 0-2.8-.4-4-1l-4.6 1.4 1.4-4.3a8.4 8.4 0 1 1 15.7-4.5Z"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.instagram.com/sticklab_eg" target="_blank" rel="noopener" aria-label="StickLab on Instagram" title="@sticklab_eg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.1"/><circle cx="12" cy="12" r="4.05"/><circle cx="17.15" cy="6.85" r="1.05" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="btn btn--solid art-order" href="https://abdozeyada.github.io/sticklab/">
+          Order now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
 
       <a class="art spot reveal" href="https://www.instagram.com/sticklab_eg" target="_blank" rel="noopener">
         <div class="art-top">
