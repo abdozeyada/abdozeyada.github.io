@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Abdulrahman Zeyada</title>
-<noscript><style>.reveal,h2.reveal{opacity:1!important;transform:none!important}.mline{clip-path:none!important}.fact,.strip .shot img{opacity:1!important;transform:none!important}</style></noscript>
+<noscript><style>.reveal,h2.reveal{opacity:1!important;transform:none!important}.mline{clip-path:none!important}.fact,.strip .shot img{opacity:1!important;transform:none!important}
+  /* image lightbox */
+  .lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+    background:rgba(6,5,4,.94);padding:14px;backdrop-filter:blur(6px)}
+  .lb.on{display:flex}
+  .lb-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:10px;
+    box-shadow:0 40px 120px -40px rgba(0,0,0,.9)}
+  .lb-x{position:absolute;top:12px;inset-inline-end:12px;width:42px;height:42px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(240,234,226,.28);
+    background:rgba(20,18,16,.7);color:#F0EAE2;font-size:20px;line-height:1;cursor:pointer}
+  .lb-x:hover{background:rgba(217,161,91,.2);border-color:rgba(217,161,91,.6)}
+  main img.zoom{cursor:zoom-in}
+</style></noscript>
 <meta name="description" content="Abdulrahman Zeyada: medical student, video editor, motion designer and graphic designer.">
 <meta name="theme-color" content="#0B0A09">
 <meta property="og:title" content="Abdulrahman Zeyada">
@@ -976,5 +988,10 @@
     paint();
   })();
 </script>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image" aria-hidden="true">
+  <button class="lb-x" id="lbX" type="button" aria-label="Close image">&#215;</button>
+  <img class="lb-img" id="lbImg" alt="">
+</div>
 </body>
 </html>
