@@ -36,7 +36,7 @@
 
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  section[id]{scroll-margin-top:84px}
+  section[id]{scroll-margin-top:70px}
   body{
     margin:0;
     background:var(--bg);
@@ -86,19 +86,21 @@
     border-bottom:1px solid var(--line);
     transition:background .55s ease,border-color .55s ease,box-shadow .55s ease;
   }
-  .topbar.is-stuck{background:rgba(9,8,7,.94);box-shadow:0 18px 40px -34px rgba(0,0,0,.9)}
-  .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:58px}
-    .wa-btn{
-    margin-left:auto;display:inline-flex;align-items:center;gap:7px;flex:none;
-    padding:8px 13px;border-radius:999px;
+  .topbar.is-stuck{background:rgba(9,8,7,.965);box-shadow:0 18px 40px -34px rgba(0,0,0,.9)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px}
+  .bar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+  .icon-btn{
+    width:34px;height:34px;flex:none;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
     border:1px solid rgba(217,161,91,.34);
     background:rgba(217,161,91,.08);
-    color:var(--ink);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);
     transition:background .4s ease,border-color .4s ease,transform .4s ease,box-shadow .4s ease;
   }
-  .wa-btn svg{width:14px;height:14px;flex:none;color:var(--accent);transition:transform .5s cubic-bezier(.22,.7,.2,1)}
-  .wa-btn:hover{background:rgba(217,161,91,.17);border-color:rgba(217,161,91,.62);transform:translateY(-1px);box-shadow:0 16px 32px -24px rgba(217,161,91,.9)}
-  .wa-btn:hover svg{transform:scale(1.08)}
+  .icon-btn svg{width:15px;height:15px;flex:none;transition:transform .5s cubic-bezier(.22,.7,.2,1)}
+  .icon-btn:hover{background:rgba(217,161,91,.17);border-color:rgba(217,161,91,.62);transform:translateY(-1px);box-shadow:0 16px 32px -24px rgba(217,161,91,.9)}
+  .icon-btn:hover svg{transform:scale(1.09)}
+  .icon-btn:focus-visible{outline:2px solid rgba(217,161,91,.72);outline-offset:3px}
   .navlinks{display:flex;gap:clamp(14px,4vw,30px);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .navlinks a{transition:color .3s ease}
   .navlinks a:hover{color:var(--ink)}
@@ -539,7 +541,10 @@
 
   @media (max-width:520px){
     .navlinks{display:none}
-    .wa-btn{padding:9px 14px}
+    .topbar-inner{height:48px;gap:10px}
+    .bar-actions{gap:7px}
+    .icon-btn{width:32px;height:32px}
+    .icon-btn svg{width:14.5px;height:14.5px}
   }
 
   @media (max-width:430px){
@@ -572,10 +577,14 @@
       <a href="#friends">Friends</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="wa-btn" href="https://wa.me/201125874109" target="_blank" rel="noopener" aria-label="Message me on WhatsApp">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7c0 4.7-3.8 8.4-8.5 8.4-1.4 0-2.8-.4-4-1l-4.6 1.4 1.4-4.3a8.4 8.4 0 1 1 15.7-4.5Z"/></svg>
-      <span>WhatsApp</span>
-    </a>
+    <div class="bar-actions">
+      <a class="icon-btn" href="https://www.instagram.com/abdulrhman01_/" target="_blank" rel="noopener" aria-label="Instagram, @abdulrhman01_" title="@abdulrhman01_">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.1"/><circle cx="12" cy="12" r="4.05"/><circle cx="17.15" cy="6.85" r="1.05" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="icon-btn" href="https://wa.me/201125874109" target="_blank" rel="noopener" aria-label="Message me on WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 11.7c0 4.7-3.8 8.4-8.5 8.4-1.4 0-2.8-.4-4-1l-4.6 1.4 1.4-4.3a8.4 8.4 0 1 1 15.7-4.5Z"/></svg>
+      </a>
+    </div>
   </div>
 </header>
 
