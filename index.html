@@ -987,6 +987,30 @@
     window.addEventListener('resize', onScroll);
     paint();
   })();
+
+  /* tap an image to open it full screen */
+  (function(){
+    var lb=document.getElementById('lb'), im=document.getElementById('lbImg'), x=document.getElementById('lbX');
+    if(!lb) return;
+    function open(src,alt){
+      im.src=src; im.alt=alt||'';
+      lb.classList.add('on'); lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    }
+    function close(){
+      lb.classList.remove('on'); lb.setAttribute('aria-hidden','true');
+      document.body.style.overflow=''; im.removeAttribute('src');
+    }
+    [].slice.call(document.querySelectorAll('main img')).forEach(function(img){
+      if(img.classList.contains('art-logo')) return;
+      img.classList.add('zoom');
+      img.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); open(img.currentSrc||img.src,img.alt); });
+    });
+    lb.addEventListener('click',close);
+    x.addEventListener('click',function(e){ e.stopPropagation(); close(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('on')) close(); });
+  })();
+
 </script>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image" aria-hidden="true">
